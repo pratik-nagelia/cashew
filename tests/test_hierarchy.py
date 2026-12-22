@@ -54,6 +54,15 @@ def test_every_expense_subcategory_has_exactly_one_control_level():
     assert set(control.values()) <= set(CONTROL_LEVELS)
 
 
+def test_travel_shopping_is_a_controllable_travel_expense_with_its_own_emoji():
+    hierarchy = load_hierarchy()
+    assert build_subcategory_to_parent_map(hierarchy)["Travel Shopping"] == "Travel & Vacation"
+    assert "Travel Shopping" in get_subcategories_by_type("expense", hierarchy)
+    assert load_control()["Travel Shopping"] == "controllable"
+    emoji = load_subcategory_emoji()
+    assert list(emoji.values()).count(emoji["Travel Shopping"]) == 1
+
+
 def test_every_category_the_rules_assign_is_in_the_hierarchy():
     rules = load_rules(str(RULES_FILE))
     parent_of = build_subcategory_to_parent_map(load_hierarchy())

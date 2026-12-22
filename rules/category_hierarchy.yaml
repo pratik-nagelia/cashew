@@ -39,13 +39,14 @@ hierarchy:
       - Fitness
 
   # Trips: getting there and staying (flights, hotels, events and tickets on
-  # the trip) versus eating and drinking out on it.
+  # the trip), eating and drinking out on it, and things bought on it.
   Travel & Vacation:
     emoji: "✈️"
     type: expense
     subcategories:
       - Travel Logistics
       - Travel Food & Drinks
+      - Travel Shopping
 
   # Auto: car payment, maintenance and insurance.
   Auto & Transport:
@@ -149,6 +150,7 @@ control:
   Fitness: fixed
   Travel Logistics: essential
   Travel Food & Drinks: controllable
+  Travel Shopping: controllable
   Gas: essential
   Auto: essential
   Parking & Tolls: controllable
@@ -180,6 +182,7 @@ subcategory_emoji:
   Vape & Nashe: "🌿"
   Travel Logistics: "✈️"
   Travel Food & Drinks: "🥡"
+  Travel Shopping: "🧳"
   Entertainment & Recreation: "🎭"
   Gifts: "🎁"
   Personal: "👤"
